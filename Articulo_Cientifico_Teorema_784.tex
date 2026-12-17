@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}{Proposici\'on}
+
+\title{\textbf{Identidad de diferencia de cuadrados $K_A^2 - 16F^2 = 306a^2$ en el sistema $153$ ($N_* = 25$), cascada $2$-\'adica incondicional y optimalidad exacta}\\[4pt]
+\large Teorema \#784 del \'Indice Maestro de MILO (\texttt{identidad\_KA2\_menos\_16F2\_en\_153}, Secci\'on 8.43)}
+
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{16 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el programa MILO para el problema del cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($9/9$, $+z^2 > 0$, ocho sumas m\'agicas y primitividad), se demuestra y certifica formalmente en Lean~4.36.0 + Mathlib el Teorema~\#784 (\texttt{identidad\_KA2\_menos\_16F2\_en\_153}, Secci\'on~8.43): en el sistema acoplado de $N_* = 25, m_G = 153$, la ecuaci\'on $K_A^2 = 16F^2 + 306a^2$ se reescribe como la diferencia de cuadrados $K_A^2 - 16F^2 = 306a^2$. M\'as all\'a de esta identidad, se demuestra un refuerzo estructural incondicional: a partir de la \textbf{sola ecuaci\'on} $K_A^2 = 16F^2 + 306a^2$ —sin asumir $F$ impar ni usar la ecuaci\'on acoplada $b^2 = F^2 - 34a^2$— se deduce para todo $K_A, F, a \in \mathbb{Z}$ que $8 \mid a$ y $4 \mid K_A$, reduciendo la ecuaci\'on a $k_2^2 = F^2 + 1224a_3^2$. Se prueban adem\'as las leyes modulares m\'odulo $9, 3, 17$ y la optimalidad exacta de los exponentes $2$-\'adicos mediante el testigo m\'inimo $(K_A, F, a) = (140, 1, 8)$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, sistema $153$, cascada $2$-\'adica incondicional, diferencia de cuadrados, verificaci\'on formal en Lean~4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema cl\'asico del cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($9/9$) busca nueve enteros positivos distintos $z_1,\dots,z_9 \in \mathbb{Z}_{>0}$ tales que $+z_j^2 > 0$ formen una matriz $3 \times 3$ primitiva con ocho sumas m\'agicas iguales a $3E$, dentro de la tradici\'on de Bremner~\cite{bremner}, Cain~\cite{cain}, Rome--Yamagishi~\cite{romeyamagishi} y Auel--Singer~\cite{auelsinger}.
+
+En \textbf{MILO}, con $N_1$ y $N_2$ cerrados, la Secci\'on~8.43 (\texttt{Sistema153\_8\_43.lean}) estudia dentro de $N_3$ ($\omega(E) = 3$) el sector $N_* = 25, m_G = 153$ con $a = \tilde{u}/4$ y $b = L_A/3$, gobernado por el sistema acoplado de tres cu\'adricas:
+\[
+g^2 = F^2 + 16a^2,\qquad b^2 = F^2 - 34a^2,\qquad K_A^2 = 16F^2 + 306a^2.
+\]
+El Teorema~\#784 a\'isla la tercera ecuaci\'on en forma de diferencia de cuadrados $(K_A - 4F)(K_A + 4F) = 306a^2$, donde $306 = 2 \cdot 3^2 \cdot 17 = 2 \cdot 153$. En la formalizaci\'on original de la Secci\'on~8.43, la divisibilidad $8 \mid a \land 4 \mid K_A$ se demostraba asumiendo $F$ impar y apoy\'andose en $b^2 = F^2 - 34a^2$. Aqu\'i se demuestra que esa misma cascada $2$-\'adica es un invariante \textbf{incondicional} de la sola ecuaci\'on del Teorema~\#784.
+
+\begin{theorem}[Teorema \#784 de MILO y cascada $2$-\'adica incondicional]\label{thm:784}
+Para cualesquiera enteros $K_A, F, a \in \mathbb{Z}$ que satisfagan $K_A^2 = 16F^2 + 306a^2$:
+\begin{enumerate}
+\item (\textbf{Teorema \#784}) $K_A^2 - 16F^2 = 306a^2$, equivalentemente $(K_A - 4F)(K_A + 4F) = 306a^2$, con $16F^2 \le K_A^2$ (igualdad si y solo si $a = 0$).
+\item (\textbf{Cascada $2$-\'adica incondicional}) Sin ninguna hip\'otesis adicional sobre $F$ ni sobre $b$, se cumple necesariamente $8 \mid a$ y $4 \mid K_A$, existiendo $k_2, a_3 \in \mathbb{Z}$ con $K_A = 4k_2$, $a = 8a_3$ y $k_2^2 = F^2 + 1224\,a_3^2$.
+\item (\textbf{Leyes modulares $9, 3, 17$}) $9 \mid (K_A^2 - 16F^2)$, $3 \mid (K_A^2 - F^2)$, $(3 \mid K_A \iff 3 \mid F)$ y $17 \mid (K_A^2 + F^2)$.
+\end{enumerate}
+\end{theorem}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\ref{thm:784} certifica incondicionalmente la identidad de diferencia de cuadrados, la cascada $2$-\'adica \'optima $8 \mid a \land 4 \mid K_A$ y las leyes modulares de la ecuaci\'on aislada $K_A^2 = 16F^2 + 306a^2$. Este resultado \textbf{no} cierra por s\'i solo el descenso completo sobre la cu\'artica acoplada de la Secci\'on~8.43 (que requiere $g^2 = F^2 + 16a^2$ y $b^2 = F^2 - 34a^2$), ni el cierre global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Cascada $2$-\'adica incondicional y reducci\'on a $k_2^2 = F^2 + 1224\,a_3^2$}
+
+La demostraci\'on de $8 \mid a \land 4 \mid K_A$ sin asumir $F$ impar ni $b^2 = F^2 - 34a^2$ procede en cuatro escalones elementales sobre $\mathbb{Z}/8\mathbb{Z}$, donde todo cuadrado entero satisface $x^2 \bmod 8 \in \{0, 1, 4\}$ y todo cuadrado impar satisface $x^2 \bmod 8 = 1$:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|l|l|}
+\hline
+Escal\'on & Ecuaci\'on vigente & Argumento m\'odulo $2$ \'o $8$ & Divisibilidad forzada \\
+\hline
+1 & $K_A^2 = 2(8F^2 + 153a^2)$ & Lado derecho par $\Rightarrow 2 \mid K_A$ ($K_A = 2k_1$) & $2 \mid K_A$ \\
+2 & $2k_1^2 = 8F^2 + 153a^2$ & $153$ impar $\Rightarrow 2 \mid a$ ($a = 2a_1$) & $2 \mid a$ \\
+3 & $k_1^2 = 4F^2 + 306a_1^2$ & Si $a_1$ impar: $k_1^2 \bmod 8 \in \{2, 6\}$, imposible & $4 \mid a \Rightarrow 4 \mid K_A$ \\
+4 & $k_2^2 = F^2 + 306a_2^2$ & Si $a_2$ impar: $k_2^2 \bmod 8 \in \{2, 3, 6\}$, imposible & $8 \mid a$ ($a = 8a_3$) \\
+\hline
+\end{tabular}
+\end{center}
+
+En el escal\'on~3, $4F^2 \bmod 8 \in \{0, 4\}$ (para cualquier paridad de $F$) y $306 \equiv 2 \pmod 8$, luego $4F^2 + 306a_1^2 \equiv 2 \text{ o } 6 \pmod 8$ si $a_1$ es impar. En el escal\'on~4, $F^2 \bmod 8 \in \{0, 1, 4\}$ para cualquier $F \in \mathbb{Z}$, por lo que $F^2 + 306a_2^2 \equiv 2, 3 \text{ o } 6 \pmod 8$ si $a_2$ es impar, todos fuera de $\{0, 1, 4\}$. Al sustituir $a_2 = 2a_3$ emerge la forma reducida $k_2^2 = F^2 + 1224\,a_3^2$ (con $1224 = 8 \cdot 153 = 2^3 \cdot 3^2 \cdot 17$).
+
+\subsection*{Leyes modulares en $9$, $3$ y $17$ y puente con el sistema acoplado}
+
+De la factorizaci\'on $306 = 2 \cdot 3^2 \cdot 17$ se desprenden tres invariantes modulares inmediatos de la ecuaci\'on del Teorema~\#784:
+\begin{itemize}
+\item \textbf{M\'odulo $9$ y m\'odulo $3$:} $K_A^2 - 16F^2 = 9(34a^2)$ implica $9 \mid (K_A^2 - 16F^2)$, y al reducir $16 \equiv 1 \pmod 3$ resulta $K_A^2 - F^2 = 3(5F^2 + 102a^2)$, estableciendo la equivalencia exacta $3 \mid K_A \iff 3 \mid F$. Esto enlaza directamente con el sector $3 \nmid K_A$ analizado en la Secci\'on~8.43, donde $3 \nmid F$ queda garantizado autom\'aticamente.
+\item \textbf{M\'odulo $17$:} Como $16 \equiv -1 \pmod{17}$ y $306 = 17 \cdot 18$, la identidad se reescribe $K_A^2 + F^2 = 17(F^2 + 18a^2)$, por lo que $17 \mid (K_A^2 + F^2)$, forzando $K_A \equiv \pm 4F \pmod{17}$ (ya que $4^2 = 16 \equiv -1 \pmod{17}$).
+\item \textbf{Reducci\'on conjunta en el sistema $153$:} Al sustituir $a = 8a_3$ en las otras dos ecuaciones del sistema acoplado, se obtiene simult\'aneamente $g^2 = F^2 + 1024\,a_3^2$, $b^2 = F^2 - 2176\,a_3^2$ y $k_2^2 = F^2 + 1224\,a_3^2$, reduciendo el tama\~no del par\'ametro $a$ en un factor $8$ antes de iniciar el descenso infinito de Fermat.
+\end{itemize}
+
+\section{Optimalidad exacta de los exponentes $2$-\'adicos y contraste con $34a^2 \le F^2$}
+
+\begin{proposition}[Optimalidad exacta de $v_2(a) \ge 3$ y $v_2(K_A) \ge 2$]\label{prop:opt}
+Los exponentes $8 \mid a$ y $4 \mid K_A$ del Teorema~\ref{thm:784} no pueden mejorarse en la ecuaci\'on aislada $K_A^2 = 16F^2 + 306a^2$: existen soluciones enteras no triviales con $v_2(a) = 3$ ($16 \nmid a$) y $v_2(K_A) = 2$ ($8 \nmid K_A$).
+\end{proposition}
+
+Los tres testigos enteros m\'as peque\~nos con $F > 0$ impar y $a > 0$ se construyen factorizando $306 \cdot 8^2 = 19584 = (K_A - 4F)(K_A + 4F)$:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Testigo $(K_A, F, a)$ & $K_A^2 - 16F^2$ & $306a^2$ & $v_2(a)$ & $v_2(K_A)$ & $34a^2$ vs.\ $F^2$ & Estado en sistema acoplado \\
+\hline
+$(140, 1, 8)$ & $19584$ & $19584$ & $3$ ($16 \nmid 8$) & $2$ ($8 \nmid 140$) & $2176 > 1$ & Excluido por $b^2 = F^2 - 34a^2$ \\
+$(172, 25, 8)$ & $19584$ & $19584$ & $3$ ($16 \nmid 8$) & $2$ ($8 \nmid 172$) & $2176 > 625$ & Excluido por $b^2 = F^2 - 34a^2$ \\
+$(228, 45, 8)$ & $19584$ & $19584$ & $3$ ($16 \nmid 8$) & $2$ ($8 \nmid 228$) & $2176 > 2025$ & Excluido por $b^2 = F^2 - 34a^2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Esta tabla muestra adem\'as por qu\'e la ecuaci\'on aislada del Teorema~\#784 no cierra por s\'i sola el sistema $153$: admite soluciones enteras con $a = 8$, y es su acoplamiento con $b^2 = F^2 - 34a^2$ (que exige $34a^2 \le F^2$, luego $F \ge 47$ para $a = 8$) y $g^2 = F^2 + 16a^2$ lo que conduce al descenso infinito de Fermat sobre la cu\'artica de la Secci\'on~8.43.
+
+\section{Verificaci\'on formal en Lean~4.36.0 + Mathlib}
+
+Los m\'odulos \texttt{Teorema784IdentidadKA2Sistema153.lean} (extracto puro sin Mathlib) y \texttt{Teorema784IdentidadKA2Sistema153Verificado.lean} se compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{lean -j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS = 0}.
+
+La verificaci\'on local reproducible se ejecuta con:
+\begin{quote}
+\small\texttt{export LEAN\_NUM\_THREADS=1}\\
+\texttt{lake build Teorema784IdentidadKA2Sistema153}\\
+\texttt{lake build Teorema784IdentidadKA2Sistema153Verificado}
+\end{quote}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{4.8cm}|p{5.7cm}|p{4.5cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{identidad\_KA2\_menos\_\allowbreak 16F2\_en\_153} & Teorema \#784: $K_A^2 - 16F^2 = 306a^2$ & \texttt{[propext, Quot.sound]} \\
+\texttt{factorizacion\_y\_cotas\_784} & $(K_A - 4F)(K_A + 4F) = 306a^2$ y cotas & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{cascada\_2adica\_\allowbreak incondicional\_784} & $8 \mid a \land 4 \mid K_A$ y $k_2^2 = F^2 + 1224a_3^2$ & \texttt{[propext, Quot.sound]} \\
+\texttt{congruencias\_mod9\_y\_\allowbreak mod17\_784} & Leyes mod $9$, $3$ ($3 \mid K_A \iff 3 \mid F$) y $17$ & \texttt{[propext, Quot.sound]} \\
+\texttt{optimalidad\_y\_testigos\_784} & Testigos $(140, 1, 8)$, $(172, 25, 8)$, $(228, 45, 8)$ & \texttt{[propext]} \\
+\texttt{teorema\_maestro\_784\_\allowbreak sistema\_153} & S\'intesis maestra del Logro \#35 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain} R.~Cain, \emph{Magic squares of squares}, documento de s\'intesis y tabulaci\'on diof\'antica.
+\bibitem{romeyamagishi} N.~Rome y S.~Yamagishi, \emph{On the magic square of squares problem}, prepublicaci\'on aritm\'etica sobre puntos racionales en intersecciones de cu\'adricas.
+\bibitem{auelsinger} A.~Auel y A.~Singer, \emph{Geometry of magic squares of squares}, an\'alisis geom\'etrico-aritm\'etico de configuraciones $3 \times 3$.
+\bibitem{milo_fuente} G.~A.~Rojas Avil\'es (MILO), \texttt{FORMAL\_N3/Sistema153\_8\_43.lean}, l\'ineas 32--35 (Teorema \#784).
+\bibitem{dem_completa} G.~A.~Rojas Avil\'es (MILO), \emph{Demostraci\'on Completa del Teorema \#784 (\texttt{identidad\_KA2\_menos\_16F2\_en\_153})}, documento adjunto en este paquete.
+\end{thebibliography}
+
+\end{document}

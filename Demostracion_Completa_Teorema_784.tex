@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#784 de MILO (\texttt{identidad\_KA2\_menos\_16F2\_en\_153})}\\[4pt]
+\large Diferencia de cuadrados en el sistema $153$ ($N_* = 25$), cascada $2$-\'adica incondicional $8 \mid a \land 4 \mid K_A$, leyes modulares y optimalidad exacta}
+
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{16 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, autocontenida y verificada en aritm\'etica exacta (SymPy y Lean~4.36.0 + Mathlib) del \textbf{Teorema \#784} del \'Indice Maestro de MILO (\texttt{CuadradosMagicos3x3.\allowbreak Nivel3.Seccion8\_43.\allowbreak Sistema153.identidad\_\allowbreak KA2\_menos\_16F2\_en\_153}), dentro del programa sobre el cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$, primitividad) en la rama de centros triprimos $N_3$ ($\omega(E) = 3$).
+
+\medskip
+\noindent\textbf{Enunciado completo.}
+Sean $K_A, F, a \in \mathbb{Z}$ enteros que satisfacen la ecuaci\'on $K_A^2 = 16F^2 + 306a^2$ del sistema $N_* = 25, m_G = 153$ (Secci\'on~8.43). Entonces:
+\begin{enumerate}
+\item (\textbf{Teorema \#784}) $K_A^2 - 16F^2 = 306a^2$.
+\item (\textbf{Motores estructurales}) Se demuestran sin omisiones:
+\begin{enumerate}
+\item[(i)] la equivalencia factorizada $(K_A - 4F)(K_A + 4F) = 306a^2$, la cota $16F^2 \le K_A^2$ y la caracterizaci\'on $K_A^2 = 16F^2 \iff a = 0$;
+\item[(ii)] la \textbf{cascada $2$-\'adica incondicional}: sin asumir $F$ impar ni usar $b^2 = F^2 - 34a^2$, se cumple $8 \mid a \land 4 \mid K_A$, con forma reducida $k_2^2 = F^2 + 1224\,a_3^2$ ($K_A = 4k_2$, $a = 8a_3$);
+\item[(iii)] las leyes modulares $9 \mid (K_A^2 - 16F^2)$, $3 \mid (K_A^2 - F^2)$, $(3 \mid K_A \iff 3 \mid F)$ y $17 \mid (K_A^2 + F^2)$; y
+\item[(iv)] la optimalidad exacta de los exponentes $2$-\'adicos mediante los testigos $(140, 1, 8)$, $(172, 25, 8)$ y $(228, 45, 8)$, y su contraste con la cota acoplada $34a^2 \le F^2$.
+\end{enumerate}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El presente logro certifica incondicionalmente la identidad del Teorema~\#784, la cascada $2$-\'adica \'optima $8 \mid a \land 4 \mid K_A$ y las obstrucciones modulares de la ecuaci\'on aislada $K_A^2 = 16F^2 + 306a^2$. Quedan fuera de su alcance individual el descenso completo sobre la cu\'artica acoplada de la Secci\'on~8.43, el cierre global de $N_3$ y el problema $9/9$ general con $\omega(E) \ge 4$.
+
+\section*{Paso 1. Demostraci\'on del Teorema \#784, factorizaci\'on y cotas}
+
+De la hip\'otesis $K_A^2 = 16F^2 + 306a^2$, restando $16F^2$ en ambos miembros se obtiene inmediatamente
+\[
+K_A^2 - 16F^2 = 306a^2.
+\]
+Por la identidad polin\'omica en $\mathbb{Z}[K_A, F]$,
+\[
+(K_A - 4F)(K_A + 4F) = K_A^2 + 4K_A F - 4F K_A - 16F^2 = K_A^2 - 16F^2,
+\]
+luego $K_A^2 = 16F^2 + 306a^2 \iff (K_A - 4F)(K_A + 4F) = 306a^2$.
+
+Puesto que $a^2 \ge 0$ para todo $a \in \mathbb{Z}$, se tiene $306a^2 \ge 0$ y en consecuencia $16F^2 \le K_A^2$. Si $K_A^2 = 16F^2$, entonces $306a^2 = 0$, de donde $a^2 = 0$ y, al ser $\mathbb{Z}$ dominio de integridad, $a = 0$. Rec\'iprocamente, si $a = 0$ entonces $K_A^2 = 16F^2$. En particular, si $a \neq 0$, entonces $a^2 \ge 1 > 0$ y $16F^2 < K_A^2$ estrictamente.
+
+\section*{Paso 2. Lemas auxiliares de residuos cuadr\'aticos m\'odulo $2$, $3$ y $8$}
+
+Para cualquier entero $x \in \mathbb{Z}$ y m\'odulo $m \in \{2, 3, 8\}$, escribiendo $x = mq + r$ con $r = x \bmod m \in \{0,\dots,m-1\}$, resulta
+\[
+x^2 = r^2 + m(m q^2 + 2qr) \implies x^2 \bmod m = r^2 \bmod m.
+\]
+Evaluando sobre cada residuo finito se obtienen los tres lemas elementales:
+\begin{enumerate}
+\item \textbf{M\'odulo $2$:} $0^2 \equiv 0$, $1^2 \equiv 1 \pmod 2$, luego $2 \mid x^2 \implies 2 \mid x$.
+\item \textbf{M\'odulo $3$:} $0^2 \equiv 0$, $1^2 \equiv 1$, $2^2 \equiv 1 \pmod 3$, luego $3 \mid x^2 \implies 3 \mid x$.
+\item \textbf{M\'odulo $8$:} $0^2 \equiv 0$, $1^2 \equiv 1$, $2^2 \equiv 4$, $3^2 \equiv 1$, $4^2 \equiv 0$, $5^2 \equiv 1$, $6^2 \equiv 4$, $7^2 \equiv 1 \pmod 8$, luego todo cuadrado entero cumple $x^2 \bmod 8 \in \{0, 1, 4\}$, y todo cuadrado impar cumple $x^2 \bmod 8 = 1$.
+\end{enumerate}
+
+\section*{Paso 3. Cascada $2$-\'adica incondicional: $8 \mid a \land 4 \mid K_A$}
+
+Supongamos \'unicamente $K_A^2 = 16F^2 + 306a^2$ con $K_A, F, a \in \mathbb{Z}$ (sin ninguna hip\'otesis sobre la paridad de $F$ ni sobre $b$). Desarrollamos la cascada en cuatro pasos:
+\begin{enumerate}
+\item \textbf{$2 \mid K_A$:} Como $K_A^2 = 2(8F^2 + 153a^2)$ es par, por el Paso~2 se deduce $2 \mid K_A$. Escribimos $K_A = 2k_1$ ($k_1 \in \mathbb{Z}$), de donde $4k_1^2 = 16F^2 + 306a^2$, y dividiendo por $2$:
+\[
+2k_1^2 = 8F^2 + 153a^2.
+\]
+\item \textbf{$2 \mid a$:} En $2k_1^2 - 8F^2 = 153a^2$, el miembro izquierdo es par y $153$ es impar, luego $a^2$ es par y por el Paso~2 se obtiene $2 \mid a$. Escribimos $a = 2a_1$ ($a_1 \in \mathbb{Z}$), resultando $2k_1^2 = 8F^2 + 612a_1^2$, y dividiendo por $2$:
+\[
+k_1^2 = 4F^2 + 306a_1^2.
+\]
+\item \textbf{$4 \mid a$ y $4 \mid K_A$:} Supongamos por contradicci\'on que $a_1$ es impar. Entonces $a_1^2 \equiv 1 \pmod 8$. Como $F^2 \bmod 8 \in \{0, 1, 4\}$, se tiene $(4F^2) \bmod 8 \in \{0, 4\}$, y como $306 = 38 \cdot 8 + 2 \equiv 2 \pmod 8$, resulta
+\[
+k_1^2 \bmod 8 = (4F^2 + 306a_1^2) \bmod 8 \in \{2, 6\},
+\]
+contradiciendo $k_1^2 \bmod 8 \in \{0, 1, 4\}$. Luego $2 \mid a_1$; escribimos $a_1 = 2a_2$ (as\'i $a = 4a_2$), de modo que $k_1^2 = 4(F^2 + 306a_2^2)$ es par, forzando $2 \mid k_1$. Escribimos $k_1 = 2k_2$ (as\'i $K_A = 4k_2$, es decir, $4 \mid K_A$) y dividimos por $4$:
+\[
+k_2^2 = F^2 + 306a_2^2.
+\]
+\item \textbf{$8 \mid a$ y forma reducida:} Supongamos por contradicci\'on que $a_2$ es impar. Entonces $a_2^2 \equiv 1 \pmod 8$ y $306a_2^2 \equiv 2 \pmod 8$. Al recorrer $F^2 \bmod 8 \in \{0, 1, 4\}$, obtenemos
+\[
+k_2^2 \bmod 8 = (F^2 + 306a_2^2) \bmod 8 \in \{2, 3, 6\},
+\]
+todos imposibles frente a $\{0, 1, 4\}$. Luego $2 \mid a_2$; escribimos $a_2 = 2a_3$ (as\'i $a = 8a_3$, es decir, $8 \mid a$), y sustituyendo en $k_2^2 = F^2 + 306a_2^2$ llegamos a la ecuaci\'on reducida exacta
+\[
+k_2^2 = F^2 + 1224\,a_3^2.
+\]
+\end{enumerate}
+
+La siguiente tabla resume exhaustivamente la obstrucci\'on m\'odulo $8$ en los escalones~3 y~4 para las tres clases posibles de $F^2 \bmod 8$:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$F^2 \bmod 8$ & $(4F^2 + 306a_1^2) \bmod 8$ ($a_1$ impar) & ?`En $\{0,1,4\}$? & $(F^2 + 306a_2^2) \bmod 8$ ($a_2$ impar) & ?`En $\{0,1,4\}$? \\
+\hline
+$0$ & $0 + 2 = 2$ & No & $0 + 2 = 2$ & No \\
+$1$ & $4 + 2 = 6$ & No & $1 + 2 = 3$ & No \\
+$4$ & $0 + 2 = 2$ & No & $4 + 2 = 6$ & No \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Paso 4. Congruencias exactas m\'odulo $9$, $3$ y $17$}
+
+A partir de $K_A^2 - 16F^2 = 306a^2$ y la factorizaci\'on $306 = 2 \cdot 3^2 \cdot 17$:
+\begin{itemize}
+\item \textbf{M\'odulo $9$:} $K_A^2 - 16F^2 = 9(34a^2)$, luego $9 \mid (K_A^2 - 16F^2)$.
+\item \textbf{M\'odulo $3$:} $K_A^2 - F^2 = 15F^2 + 306a^2 = 3(5F^2 + 102a^2)$, luego $3 \mid (K_A^2 - F^2)$. Si $3 \mid K_A$, entonces $3 \mid F^2$ y por el Paso~2 se deduce $3 \mid F$; rec\'iprocamente, si $3 \mid F$, entonces $3 \mid K_A^2$ y por tanto $3 \mid K_A$. As\'i $3 \mid K_A \iff 3 \mid F$.
+\item \textbf{M\'odulo $17$:} $K_A^2 + F^2 = 17F^2 + 306a^2 = 17(F^2 + 18a^2)$, luego $17 \mid (K_A^2 + F^2)$.
+\end{itemize}
+
+\section*{Paso 5. Optimalidad exacta de la cascada y contraste con el sistema acoplado}
+
+Para probar que no es posible fortalecer $8 \mid a$ a $16 \mid a$ ni $4 \mid K_A$ a $8 \mid K_A$ a partir de la sola ecuaci\'on $K_A^2 = 16F^2 + 306a^2$, verificamos tres soluciones enteras exactas con $a = 8$:
+\begin{align*}
+(K_A, F, a) = (140, 1, 8): &\quad (140 - 4)(140 + 4) = 136 \cdot 144 = 19584 = 306 \cdot 64,\\
+(K_A, F, a) = (172, 25, 8): &\quad (172 - 100)(172 + 100) = 72 \cdot 272 = 19584 = 306 \cdot 64,\\
+(K_A, F, a) = (228, 45, 8): &\quad (228 - 180)(228 + 180) = 48 \cdot 408 = 19584 = 306 \cdot 64.
+\end{align*}
+Observamos que en todos los casos la forma reducida del Paso~3 se verifica con $a_3 = 1$ y $k_2 = K_A / 4$:
+\[
+35^2 = 1^2 + 1224 \cdot 1^2,\qquad 43^2 = 25^2 + 1224 \cdot 1^2,\qquad 57^2 = 45^2 + 1224 \cdot 1^2.
+\]
+De hecho, la ecuaci\'on reducida $k_2^2 - F^2 = 1224 = 2^3 \cdot 3^2 \cdot 17$ posee exactamente seis soluciones positivas con $F$ impar (correspondientes a las seis factorizaciones $1224 = d_1 d_2$ con $d_1 < d_2$ y $d_2 - d_1 \equiv 2 \pmod 4$, de donde $F = (d_2 - d_1)/2$ y $k_2 = (d_2 + d_1)/2$):
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Factorizaci\'on $d_1 \cdot d_2 = 1224$ & $F$ (impar) & $k_2 = K_A / 4$ & $K_A = 4k_2$ & $v_2(K_A)$ & $34 \cdot 8^2$ vs.\ $F^2$ \\
+\hline
+$34 \cdot 36$ & $1$ & $35$ & $140$ & $2$ & $2176 > 1$ \\
+$18 \cdot 68$ & $25$ & $43$ & $172$ & $2$ & $2176 > 625$ \\
+$12 \cdot 102$ & $45$ & $57$ & $228$ & $2$ & $2176 > 2025$ \\
+$6 \cdot 204$ & $99$ & $105$ & $420$ & $2$ & $2176 < 9801$ \\
+$4 \cdot 306$ & $151$ & $155$ & $620$ & $2$ & $2176 < 22801$ \\
+$2 \cdot 612$ & $305$ & $307$ & $1228$ & $2$ & $2176 < 93025$ \\
+\hline
+\end{tabular}
+\end{center}
+En las seis soluciones enteras se cumple simult\'aneamente $v_2(a) = 3$ ($16 \nmid 8$) y $v_2(K_A) = 2$ ($8 \nmid K_A$), probando de forma contundente que los exponentes $8 \mid a$ y $4 \mid K_A$ son estrictamente \'optimos.
+En los tres casos se cumple $16 \nmid 8$ ($v_2(a) = 3$) y $8 \nmid K_A$ ($140 = 4 \cdot 35$, $172 = 4 \cdot 43$, $228 = 4 \cdot 57$, todos con $v_2(K_A) = 2$), demostrando la optimalidad exacta de ambos exponentes $2$-\'adicos.
+
+Asimismo, en los tres primeros testigos se verifica $34a^2 = 34 \cdot 64 = 2176 > F^2$ ($1, 625, 2025 < 2176$), evidenciando c\'omo la cota $34a^2 \le F^2$ los descarta de inmediato. En cuanto a las tres soluciones restantes con $F^2 > 2176$ ($F \in \{99, 151, 305\}$), comprobamos directamente que $F^2 - 2176$ tampoco es un cuadrado perfecto en ninguno de los tres casos:
+\begin{align*}
+F = 99: &\quad 99^2 - 2176 = 7625,\qquad 87^2 = 7569 < 7625 < 7744 = 88^2,\\
+F = 151: &\quad 151^2 - 2176 = 20625,\qquad 143^2 = 20449 < 20625 < 20736 = 144^2,\\
+F = 305: &\quad 305^2 - 2176 = 90849,\qquad 301^2 = 90601 < 90849 < 91204 = 302^2.
+\end{align*}
+Por tanto, ninguna de las seis soluciones enteras m\'inimas ($a = 8$, $F$ impar) de la ecuaci\'on aislada del Teorema~\#784 se levanta a una soluci\'on del sistema acoplado con $b^2 = F^2 - 34a^2$, ilustrando c\'omo la interacci\'on de las tres ecuaciones en la Secci\'on~8.43 conduce al cierre completo por descenso infinito de Fermat.
+
+\section*{Paso 6. Acoplamiento con el sistema completo $153$ y papel en la Secci\'on~8.43}
+
+Al incorporar la cascada $2$-\'adica incondicional del Paso~3 ($a = 8a_3$, $K_A = 4k_2$) al sistema acoplado completo de $N_* = 25, m_G = 153$, las tres cu\'adricas se transforman simult\'aneamente en:
+\begin{align*}
+g^2 &= F^2 + 16(8a_3)^2 = F^2 + 1024\,a_3^2,\\
+b^2 &= F^2 - 34(8a_3)^2 = F^2 - 2176\,a_3^2,\\
+k_2^2 &= F^2 + 1224\,a_3^2.
+\end{align*}
+Esta reducci\'on produce tres beneficios inmediatos antes de aplicar el descenso infinito de Fermat sobre la cu\'artica $b^2 = v^4 - 42u^2v^2 + 16u^4$:
+\begin{enumerate}
+\item Eleva la cota inferior sobre $|F|$ desde $34a^2 \le F^2$ hasta $2176\,a_3^2 \le F^2$, lo que para cualquier soluci\'on no trivial ($a_3 \neq 0$) impone $|F| \ge \lceil\sqrt{2176}\rceil\,|a_3| = 47\,|a_3|$ (ya que $46^2 = 2116 < 2176 < 2209 = 47^2$).
+\item Muestra que $g^2 - F^2 = (32a_3)^2$ es una terna pitag\'orica con cateto m\'ultiplo de $32$, facilitando la parametrizaci\'on $g = u^2 + v^2$, $F = v^2 - u^2$ (salvo signo) que genera la cu\'artica de la Secci\'on~8.43.
+\item Garantiza mediante el Paso~4 que la condici\'on $3 \nmid K_A$ del sector analizado equivale exactamente a $3 \nmid F$, sin necesidad de hip\'otesis redundantes.
+\end{enumerate}
+
+\section*{Paso 7. Correspondencia formal en Lean~4.36.0 y alcance honesto}
+
+Los m\'odulos \texttt{Teorema784IdentidadKA2\allowbreak Sistema153.lean} y \texttt{Teorema784IdentidadKA2\allowbreak Sistema153Verificado.lean} compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{lean -j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS = 0}:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{4.8cm}|p{5.7cm}|p{4.5cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{identidad\_KA2\_menos\_\allowbreak 16F2\_en\_153} & Teorema \#784: $K_A^2 - 16F^2 = 306a^2$ & \texttt{[propext, Quot.sound]} \\
+\texttt{factorizacion\_y\_cotas\_784} & $(K_A - 4F)(K_A + 4F) = 306a^2$ y cotas & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{cascada\_2adica\_\allowbreak incondicional\_784} & $8 \mid a \land 4 \mid K_A$ y $k_2^2 = F^2 + 1224a_3^2$ & \texttt{[propext, Quot.sound]} \\
+\texttt{congruencias\_mod9\_y\_\allowbreak mod17\_784} & Leyes mod $9$, $3$ ($3 \mid K_A \iff 3 \mid F$) y $17$ & \texttt{[propext, Quot.sound]} \\
+\texttt{optimalidad\_y\_testigos\_784} & Testigos $(140, 1, 8)$, $(172, 25, 8)$, $(228, 45, 8)$ & \texttt{[propext]} \\
+\texttt{teorema\_maestro\_784\_\allowbreak sistema\_153} & S\'intesis maestra del Logro \#35 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{center}
+
+Se reitera que este cierre certifica incondicionalmente la identidad del Teorema~\#784, la cascada $2$-\'adica \'optima $8 \mid a \land 4 \mid K_A$ y las leyes modulares de la ecuaci\'on aislada $K_A^2 = 16F^2 + 306a^2$, sin cerrar por s\'i solo el descenso completo sobre la cu\'artica acoplada de la Secci\'on~8.43, el cierre global de $N_3$ ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}

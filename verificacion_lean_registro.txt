@@ -1,0 +1,14 @@
+=== COMPILACION EN SERIE: Teorema784IdentidadKA2Sistema153.lean ===
+EXIT_CODE_PURO=0
+'CuadradosMagicos3x3.Nivel3.Seccion8_43.Sistema153.identidad_KA2_menos_16F2_en_153' depends on axioms: [propext,
+ Quot.sound]
+=== COMPILACION EN SERIE: Teorema784IdentidadKA2Sistema153Verificado.lean ===
+EXIT_CODE_VERIFICADO=0
+'CuadradosMagicos3x3.Nivel3.Seccion8_43.Sistema153.identidad_KA2_menos_16F2_en_153' depends on axioms: [propext,
+ Quot.sound]
+'MILO.Logro35.Teorema784.factorizacion_y_cotas_784' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Logro35.Teorema784.cascada_2adica_incondicional_784' depends on axioms: [propext, Quot.sound]
+'MILO.Logro35.Teorema784.congruencias_mod9_y_mod17_784' depends on axioms: [propext, Quot.sound]
+'MILO.Logro35.Teorema784.optimalidad_y_testigos_784' depends on axioms: [propext]
+'MILO.Logro35.Teorema784.teorema_maestro_784_sistema_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_ACTIVOS: 0
